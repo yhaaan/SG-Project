@@ -3,21 +3,40 @@ using UnityEngine;
 using UnityEngine.UI;
 public class ItemSlot : MonoBehaviour
 {
-    public GameObject item;
+    public ItemData item;
+    public Image itemImage;
+    public Text itemCount;
     private ItemInventoryManager im;
 
+
+    private void Awake()
+    {
+        itemImage = transform.GetChild(1).GetComponent<Image>();
+        itemCount = transform.GetChild(2).GetComponent<Text>();
+        itemCount.text = "";
+    }
 
     private void Start()
     {
         im = ItemInventoryManager.instance;
-        item = transform.GetChild(1).gameObject;
-        item.SetActive(false);
     }
 
+    public void SetSlot(ItemData item)
+    {
+        this.item = item;
+        if(item.ItemCount == 0)
+        {
+            RemoveItem();
+            return;
+        }
+        itemCount.text = item.ItemCount.ToString();
+        itemImage.sprite = item.ItemSprite;
+        item.itemSlot = GetComponent<ItemSlot>();
+    }
 
     public bool IsEmpty()
     {
-        return !item.activeSelf;
+        return item == null;
     }
     //아이템 클릭
     public void ClickItemSlot()
@@ -25,16 +44,14 @@ public class ItemSlot : MonoBehaviour
         im.ClickItem(this);
         
     }
-
-    public void SetItem(Sprite sprite)
-    {
-        item.GetComponent<Image>().sprite = sprite;
-        item.SetActive(true);
-    }
+    
     
     public void RemoveItem()
     {
-        item.GetComponent<Image>().sprite = null;
-        item.SetActive(false);
+        //item.itemSlot = null;
+        item = null;
+        itemImage.sprite = null;
+        itemCount.text = "";
+        
     }
 }

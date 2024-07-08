@@ -1,10 +1,22 @@
 fileFormatVersion: 2
-guid: e7f653c7a2b6e994dbfe2ba2abd39ea4
+guid: 74528e7143b548e438c81f4f6a3e72e4
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 8420263488136056081
-    second: town1_quest_item_0
+      213: -7375574283304055972
+    second: testItem_0
+  - first:
+      213: 916476397642495071
+    second: testItem_1
+  - first:
+      213: 4933333382676963093
+    second: testItem_2
+  - first:
+      213: 9194338312858669403
+    second: testItem_3
+  - first:
+      213: -2001597965814447333
+    second: testItem_4
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,12 +58,12 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 90
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -113,13 +125,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: town1_quest_item_0
+      name: testItem_0
       rect:
         serializedVersion: 2
-        x: 9
-        y: 12
-        width: 38
-        height: 27
+        x: 0
+        y: 0
+        width: 30
+        height: 30
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +140,96 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 11d8a8da709cad470800000000000000
-      internalID: 8420263488136056081
+      spriteID: c5bc72d4442b4a990800000000000000
+      internalID: -7375574283304055972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: testItem_1
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 0
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f54b28e8d6af7bc00800000000000000
+      internalID: 916476397642495071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: testItem_2
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 0
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51f5909d298b67440800000000000000
+      internalID: 4933333382676963093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: testItem_3
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 0
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5194ba5bf9d89f70800000000000000
+      internalID: 9194338312858669403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: testItem_4
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 0
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b134c784145e834e0800000000000000
+      internalID: -2001597965814447333
       vertices: []
       indices: 
       edges: []
@@ -138,7 +238,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: 00eb84329c5f91c42b18d6611746a4d9
     internalID: 0
     vertices: []
     indices: 
@@ -146,7 +246,11 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      town1_quest_item_0: 8420263488136056081
+      testItem_0: -7375574283304055972
+      testItem_1: 916476397642495071
+      testItem_2: 4933333382676963093
+      testItem_3: 9194338312858669403
+      testItem_4: -2001597965814447333
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
