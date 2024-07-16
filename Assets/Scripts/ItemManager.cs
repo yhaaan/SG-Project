@@ -15,7 +15,6 @@ public class ItemManager : MonoBehaviour
     }
     
     
-    
     public static ItemManager instance;
     public ItemData[] itemDatas;
     
@@ -26,6 +25,7 @@ public class ItemManager : MonoBehaviour
         instance = this;
         InfoInit();
     }
+    
     
     //개발자용
     public void InfoInit()

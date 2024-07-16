@@ -4,6 +4,7 @@ using UnityEngine.UI;
 public class ItemSlot : MonoBehaviour
 {
     public ItemData item;
+    public Image itemSlotImage;
     public Image itemImage;
     public Text itemCount;
     private ItemInventoryManager im;
@@ -11,6 +12,7 @@ public class ItemSlot : MonoBehaviour
 
     private void Awake()
     {
+        itemSlotImage = transform.GetChild(0).GetComponent<Image>();
         itemImage = transform.GetChild(1).GetComponent<Image>();
         itemCount = transform.GetChild(2).GetComponent<Text>();
         itemCount.text = "";
@@ -29,8 +31,10 @@ public class ItemSlot : MonoBehaviour
             RemoveItem();
             return;
         }
+        itemSlotImage.color = item.gradeColor();
         itemCount.text = item.ItemCount.ToString();
         itemImage.sprite = item.ItemSprite;
+        
         item.itemSlot = GetComponent<ItemSlot>();
     }
 
@@ -43,6 +47,18 @@ public class ItemSlot : MonoBehaviour
     {
         im.ClickItem(this);
         
+    }
+
+    public void EnterItemSlot()
+    {
+        if (item == null)
+            return;
+        im.OnItemDetail(item, this);
+    }
+    
+    public void ExitItemSlot()
+    {
+        im.OffItemDetail();
     }
     
     

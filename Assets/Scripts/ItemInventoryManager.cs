@@ -1,14 +1,31 @@
 using System;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
+
 public class ItemInventoryManager : MonoBehaviour
 {
     public static ItemInventoryManager instance;
 
     public GameObject inventory;
     public GameObject draggingItem; //드래그 중이어서 마우스에 따라다니는 아이템
-    
     private ItemSlot draggingItemSlot;//드래그 중인 아이템이 있었던 슬롯
+
+    public GameObject itemDetail; // :: iD
+    [SerializeField]
+    private Image iD_SlotImage;
+    [SerializeField]
+    private Image iD_ItemImage;
+    [SerializeField]
+    private Text iD_NameText;
+    [SerializeField]
+    private Text iD_GradeText;
+    [SerializeField]
+    private Text iD_DescriptionText;
+    [SerializeField]
+    private Text iD_PriceText;
+    
+    
 
     private void Awake()
     {
@@ -19,6 +36,13 @@ public class ItemInventoryManager : MonoBehaviour
     {
         draggingItem.SetActive(false);
         InitInventory();
+        iD_SlotImage = itemDetail.transform.GetChild(1).GetComponent<Image>();
+        iD_ItemImage = itemDetail.transform.GetChild(2).GetComponent<Image>();
+        iD_NameText = itemDetail.transform.GetChild(3).GetComponent<Text>();
+        iD_GradeText = itemDetail.transform.GetChild(4).GetComponent<Text>();
+        iD_DescriptionText = itemDetail.transform.GetChild(5).GetComponent<Text>();
+        iD_PriceText = itemDetail.transform.GetChild(6).GetComponent<Text>();
+        itemDetail.SetActive(false);
     }
     private void FixedUpdate()
     {
@@ -77,7 +101,29 @@ public class ItemInventoryManager : MonoBehaviour
             draggingItemSlot.SetSlot(tempItemData);
             draggingItem.SetActive(false);
         }
-        
+
     }
-    
+    public void ClickBackGround()
+    {
+        if (IsDragging())
+        {
+            draggingItem.SetActive(false);
+        }
+    }
+    public void OnItemDetail(ItemData itemData , ItemSlot itemSlot)
+    {
+        itemDetail.SetActive(true);
+        itemDetail.transform.position = itemSlot.transform.position + new Vector3(300,100,0);
+        iD_SlotImage.color = itemData.gradeColor();
+        iD_ItemImage.sprite = itemData.ItemSprite;
+        iD_NameText.text = itemData.ItemName;
+        iD_GradeText.text = "- "+itemData.ItemGrade+" -";
+        iD_GradeText.color = itemData.gradeColor();
+        iD_DescriptionText.text = itemData.ItemDescription;
+        iD_PriceText.text = itemData.ItemPrice + "G";
+    }
+    public void OffItemDetail()
+    {
+        itemDetail.SetActive(false);
+    }
 }
