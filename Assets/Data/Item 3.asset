@@ -23,6 +23,7 @@ MonoBehaviour:
   ItemName: "\uCCA0\uAD34"
   ItemDescription: "\uCCA0\uAD34\uB2E4"
   ItemPrice: 0
-  ItemCount: 1
-  ItemGrade: 3
+  ItemCount: 4
+  ItemGrade: 0
+  ElementType: 0
   itemSlot: {fileID: 0}

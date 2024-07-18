@@ -1,16 +1,24 @@
 using UnityEngine;
 
+public enum ItemGrades
+{
+    노말,
+    레어,
+    에픽,
+    유니크,
+    레전더리
+}
+public enum ElementTypes
+{
+    Frigg,
+    Nanna,
+    Njord
+}
+
 [CreateAssetMenu(fileName = "ItemData", menuName = "Scriptable Objects/ItemData")]
 public class ItemData : ScriptableObject
 {
-    public enum ItemGrades
-    {
-        노말,
-        레어,
-        에픽,
-        유니크,
-        레전더리
-    }
+    
     public Color[] gradeColors = {Color.white, new Color(129f/255f,190f/255f,255f/255f), new Color(180f/255f,129f/255f,255f/255f), new Color(250f/255f,255f/255f,129f/255f), new Color(129f/255f,255f/255f,149f/255f)};
     
     public int ItemID;
@@ -20,7 +28,11 @@ public class ItemData : ScriptableObject
     public int ItemPrice;
     public int ItemCount;
     public ItemGrades ItemGrade;
+    public ElementTypes ElementType;
     public ItemSlot itemSlot;
+    
+    
+    
     
     public Color gradeColor()
     {

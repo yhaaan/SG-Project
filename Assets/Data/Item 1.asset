@@ -23,6 +23,7 @@ MonoBehaviour:
   ItemName: Branch
   ItemDescription: "\uD3C9\uBC94\uD55C \uB098\uBB47\uAC00\uC9C0\uB2E4"
   ItemPrice: 100
-  ItemCount: 2
-  ItemGrade: 1
+  ItemCount: 4
+  ItemGrade: 0
+  ElementType: 0
   itemSlot: {fileID: 0}

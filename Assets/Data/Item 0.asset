@@ -23,6 +23,7 @@ MonoBehaviour:
   ItemName: Stone
   ItemDescription: "\uD3C9\uBC94\uD55C \uB3CC\uC774\uB2E4"
   ItemPrice: 100
-  ItemCount: 5
+  ItemCount: 4
   ItemGrade: 0
+  ElementType: 0
   itemSlot: {fileID: 0}

@@ -1,50 +1,72 @@
 using System;
 using UnityEngine;
+using System.Collections.Generic;
 
 
 
 
 public class ItemManager : MonoBehaviour
 {
-    [Serializable]
-    public struct ItemInfos 
-    {
-        public string 이름;
-        public int 개수;
-        public ItemSlot 슬롯;
-    }
-    
-    
     public static ItemManager instance;
-    public ItemData[] itemDatas;
     
-    [Header("아이템 정보 [TESTING]")]
-    public ItemInfos[] itemInfo;
+
+    public List<ItemData> itemDatas;
+    [SerializeField]
+    public Dictionary<ElementTypes, Dictionary<ItemGrades, List<ItemData>>> itemDic;
+    
+    
     private void Awake()
     {
         instance = this;
-        InfoInit();
-    }
-    
-    
-    //개발자용
-    public void InfoInit()
-    {
-        itemInfo = new ItemInfos[itemDatas.Length];
-        for (int i = 0; i < itemDatas.Length; i++)
-        {
-            itemInfo[i].이름 = itemDatas[i].ItemName;
-            itemInfo[i].개수 = itemDatas[i].ItemCount;
-            itemInfo[i].슬롯 = itemDatas[i].itemSlot;
-        }
+        InitItemDic();
+        
     }
 
-    //빠른 개수 업데이트를 위한 개발자용
-    private void LateUpdate()
+
+    private void InitItemDic()
     {
-        for (int i = 0; i < itemDatas.Length; i++)
+        itemDic = new Dictionary<ElementTypes, Dictionary<ItemGrades, List<ItemData>>>();
+        foreach (ElementTypes type in Enum.GetValues(typeof(ElementTypes)))
         {
-            itemDatas[i].ItemCount = itemInfo[i].개수;
+            itemDic[type] = new Dictionary<ItemGrades, List<ItemData>>();
+            foreach (ItemGrades grade in Enum.GetValues(typeof(ItemGrades)))
+            {
+                itemDic[type][grade] = new List<ItemData>();
+            }
+        }
+        
+        AddItemDic();
+    }
+
+    private void AddItemDic()
+    {
+        foreach (ItemData data in itemDatas)
+        {
+            itemDic[data.ElementType][data.ItemGrade].Add(data);
+        }
+        TestPrint();
+    }
+
+
+    private void TestPrint()
+    {
+        int i = 0;
+        foreach (var type in  Enum.GetValues(typeof(ElementTypes)))
+        {
+            foreach (var grade in Enum.GetValues(typeof(ItemGrades)))
+            {
+                if (itemDic[(ElementTypes)type][(ItemGrades)grade].Count == 0)
+                {
+                    Debug.Log((ElementTypes)type+" "+(ItemGrades)grade+" null");
+                    continue;
+                }
+
+                foreach (var item in itemDic[(ElementTypes)type][(ItemGrades)grade])
+                {
+                    Debug.Log(i+" "+item.ElementType+" "+item.ItemGrade+" " + item.ItemName);
+                    i++;
+                }
+            }
         }
     }
 }

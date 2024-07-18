@@ -60,7 +60,6 @@ public class ItemInventoryManager : MonoBehaviour
             i++;
 
         }
-        ItemManager.instance.InfoInit();
         
     }
     

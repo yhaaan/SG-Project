@@ -23,6 +23,7 @@ MonoBehaviour:
   ItemName: "\uBCBD\uB3CC \uC870\uAC01"
   ItemDescription: "\uBD80\uC11C\uC9C4 \uBCBD\uB3CC \uC870\uAC01\uC774\uB2E4"
   ItemPrice: 0
-  ItemCount: 6
-  ItemGrade: 4
+  ItemCount: 4
+  ItemGrade: 0
+  ElementType: 0
   itemSlot: {fileID: 0}
