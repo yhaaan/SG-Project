@@ -9,7 +9,8 @@ public class ItemInventoryManager : MonoBehaviour
 
     public GameObject inventory;
     public GameObject draggingItem; //드래그 중이어서 마우스에 따라다니는 아이템
-    private ItemSlot draggingItemSlot;//드래그 중인 아이템이 있었던 슬롯
+    [HideInInspector]
+    public ItemSlot draggingItemSlot;//드래그 중인 아이템이 있었던 슬롯
 
     public GameObject itemDetail; // :: iD
     [SerializeField]
@@ -112,7 +113,11 @@ public class ItemInventoryManager : MonoBehaviour
     public void OnItemDetail(ItemData itemData , ItemSlot itemSlot)
     {
         itemDetail.SetActive(true);
-        itemDetail.transform.position = itemSlot.transform.position + new Vector3(300,100,0);
+        itemDetail.transform.position = itemSlot.transform.position + new Vector3(0,150,0);
+        /*
+        if(itemSlot.transform.position.x > 1000) itemDetail.transform.position = itemSlot.transform.position + new Vector3(-300,100,0);
+        else itemDetail.transform.position = itemSlot.transform.position + new Vector3(300,100,0);
+        */
         iD_SlotImage.color = itemData.gradeColor();
         iD_ItemImage.sprite = itemData.ItemSprite;
         iD_NameText.text = itemData.ItemName;

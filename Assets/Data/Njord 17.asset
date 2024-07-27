@@ -27,3 +27,5 @@ MonoBehaviour:
   ItemGrade: 3
   ElementType: 2
   itemSlot: {fileID: 0}
+  requiredPieceCount: 5
+  currentPieceCount: 0

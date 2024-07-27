@@ -1,16 +1,39 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Animations;
 
 public class Player : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public float speed;
     private Vector2 inputVec;
+    private Animator animator;
+    
+    void Start()
+    {
+        animator = GetComponent<Animator>();
+    }
 
     // Update is called once per frame
-    void FixedUpdate()
+    void Update()
     {
         Move();
+        if (inputVec == Vector2.zero)
+        {
+            animator.SetBool("IsMoving", false);
+            return;   
+        }
+        animator.SetBool("IsMoving", true);
+        if (inputVec.y < 0)
+            animator.SetInteger("Direction", 2); //남
+        else if (inputVec.y > 0)
+            animator.SetInteger("Direction", 3); //북
+        else if (inputVec.x > 0)
+            animator.SetInteger("Direction", 0); //동 
+        else if (inputVec.x < 0)
+            animator.SetInteger("Direction", 1); //서
+        
+
     }
 
     void OnMove(InputValue value)
@@ -19,7 +42,8 @@ public class Player : MonoBehaviour
     }
     void Move()
     {
-        transform.position += new Vector3(inputVec.x, inputVec.y, 0) * speed * Time.fixedDeltaTime;
+        transform.position += new Vector3(inputVec.x, inputVec.y, 0) * speed * Time.deltaTime;
     }
+    
     
 }

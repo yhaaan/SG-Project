@@ -31,6 +31,9 @@ public class ItemData : ScriptableObject
     public ElementTypes ElementType;
     public ItemSlot itemSlot;
     
+    [Header("Cube")]
+    public int requiredPieceCount;
+    public int currentPieceCount;
     
     
     

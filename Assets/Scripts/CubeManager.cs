@@ -1,8 +1,12 @@
 using UnityEngine;
 using UnityEngine.UI;
+
+
+
 public class CubeManager : MonoBehaviour
 {
-    [Header("Current View Set")]
+    [Header("Current View Set")] 
+    public GameObject cubeViewUi;
     public ElementTypes currentElementTypes;
     public ItemGrades currentItemGrades = ItemGrades.노말;
     
@@ -19,7 +23,10 @@ public class CubeManager : MonoBehaviour
         cubeSlot = cubeSlots.GetComponentsInChildren<CubeSlot>();
     }
     
-    
+    private void Start()
+    {
+        cubeViewUi.SetActive(false);
+    }
     public void FriggView()
     {
         elementText.text = "프리그의 축복";
@@ -27,6 +34,8 @@ public class CubeManager : MonoBehaviour
         elementText.GetComponents<Outline>()[1].effectColor = new Color(132f/255f, 109f/255f, 67f/255f);
         elementImage.sprite = elementSprites[0];
         SetSlotType(ElementTypes.Frigg);
+        if(!cubeViewUi.activeSelf)
+            cubeViewUi.SetActive(true);
     }
     
     public void NannaView()
@@ -36,6 +45,8 @@ public class CubeManager : MonoBehaviour
         elementText.GetComponents<Outline>()[1].effectColor = new Color(91f/255f, 127f/255f, 70f/255f);
         elementImage.sprite = elementSprites[1];
         SetSlotType(ElementTypes.Nanna);
+        if(!cubeViewUi.activeSelf)
+            cubeViewUi.SetActive(true);
     }
     
     public void NjordView()
@@ -45,6 +56,8 @@ public class CubeManager : MonoBehaviour
         elementText.GetComponents<Outline>()[1].effectColor = new Color(54f/255f, 76f/255f, 141f/255f);
         elementImage.sprite = elementSprites[2];
         SetSlotType(ElementTypes.Njord);
+        if(!cubeViewUi.activeSelf)
+            cubeViewUi.SetActive(true);
         
     }
     
