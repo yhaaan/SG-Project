@@ -73,12 +73,12 @@ public class ItemInventoryManager : MonoBehaviour
         //1.빈슬롯 , 노 드래깅중
         if(itemSlot.IsEmpty() && !IsDragging())
         {
-            Debug.Log("빈슬롯 , 노 드래깅중");
+            //Debug.Log("빈슬롯 , 노 드래깅중");
         }
         //2.빈슬롯 , 드래깅 중
         else if (itemSlot.IsEmpty() && IsDragging())
         {
-            Debug.Log("빈슬롯 , 드래깅중");
+            //Debug.Log("빈슬롯 , 드래깅중");
             itemSlot.SetSlot(draggingItemSlot.item);
             draggingItemSlot.RemoveItem();
             draggingItem.SetActive(false);
@@ -86,7 +86,7 @@ public class ItemInventoryManager : MonoBehaviour
         //3.슬롯 , 노 드래깅 중
         else if (!itemSlot.IsEmpty() && !IsDragging())
         {
-            Debug.Log("슬롯 , 노 드래깅중");
+            //Debug.Log("슬롯 , 노 드래깅중");
             draggingItemSlot = itemSlot;
             draggingItem.SetActive(true);
             draggingItem.GetComponent<Image>().sprite = itemSlot.itemImage.sprite;
@@ -95,7 +95,7 @@ public class ItemInventoryManager : MonoBehaviour
         //4.슬롯 , 드래깅 중
         else if (!itemSlot.IsEmpty() && IsDragging())
         {
-            Debug.Log("슬롯 , 드래깅중");
+            //Debug.Log("슬롯 , 드래깅중");
             ItemData tempItemData = itemSlot.item;
             itemSlot.SetSlot(draggingItemSlot.item);
             draggingItemSlot.SetSlot(tempItemData);

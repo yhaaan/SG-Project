@@ -13,6 +13,9 @@ public class ItemManager : MonoBehaviour
     public List<ItemData> itemDatas;
     [SerializeField]
     public Dictionary<ElementTypes, Dictionary<ItemGrades, List<ItemData>>> itemDic;
+    /*예시
+        * itemDic[ElementTypes.Frigg][ItemGrades.Common][3]
+     */
     
     
     private void Awake()
@@ -44,7 +47,7 @@ public class ItemManager : MonoBehaviour
         {
             itemDic[data.ElementType][data.ItemGrade].Add(data);
         }
-        TestPrint();
+        //TestPrint();
     }
 
 
