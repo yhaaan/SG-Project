@@ -8,18 +8,21 @@ public enum ItemGrades
     유니크,
     레전더리
 }
-public enum ElementTypes
+public enum FairyTypes
 {
     Frigg,
     Nanna,
     Njord
 }
 
+
 [CreateAssetMenu(fileName = "ItemData", menuName = "Scriptable Objects/ItemData")]
 public class ItemData : ScriptableObject
 {
     
-    public Color[] gradeColors = {Color.white, new Color(129f/255f,190f/255f,255f/255f), new Color(180f/255f,129f/255f,255f/255f), new Color(250f/255f,255f/255f,129f/255f), new Color(129f/255f,255f/255f,149f/255f)};
+    private Color[] gradeColors = {Color.white, new Color(129f/255f,190f/255f,255f/255f), 
+        new Color(180f/255f,129f/255f,255f/255f), new Color(250f/255f,255f/255f,129f/255f),
+        new Color(129f/255f,255f/255f,149f/255f)};
     
     public int ItemID;
     public Sprite ItemSprite;
@@ -28,7 +31,7 @@ public class ItemData : ScriptableObject
     public int ItemPrice;
     public int ItemCount;
     public ItemGrades ItemGrade;
-    public ElementTypes ElementType;
+    public FairyTypes FairyType;
     public ItemSlot itemSlot;
     
     [Header("Cube")]
@@ -37,7 +40,7 @@ public class ItemData : ScriptableObject
     
     
     
-    public Color gradeColor()
+    public Color GradeColor()
     {
         switch (ItemGrade)
         {

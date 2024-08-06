@@ -31,12 +31,21 @@ public class ItemSlot : MonoBehaviour
             RemoveItem();
             return;
         }
-        itemSlotImage.color = item.gradeColor();
+        itemSlotImage.color = item.GradeColor();
         itemCount.text = item.ItemCount.ToString();
         itemImage.sprite = item.ItemSprite;
         
         item.itemSlot = GetComponent<ItemSlot>();
     }
+    
+    public void SetFairySlot(ItemData item, int count)
+    {
+        this.item = item;
+        itemSlotImage.color = item.GradeColor();
+        itemCount.text = count.ToString();
+        itemImage.sprite = item.ItemSprite;
+    }
+    
 
     public bool IsEmpty()
     {

@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e5ba690d458bcd44a1f070a936bf267, type: 3}
+  m_Name: Frigg 22
+  m_EditorClassIdentifier: 
+  ItemID: 22
+  ItemSprite: {fileID: -357974576, guid: 73c0d99e1b401c34da2dcfb2deb9ae1d, type: 3}
+  ItemName: "\uC778\uD53C\uB2C8\uD2F0 \uC2A4\uD1A4"
+  ItemDescription: "\uC6B0\uC8FC\uB97C \uBA78\uB9DD\uC2DC\uD0AC \uD798\uC744 \uAC00\uC84C\uB2E4\uACE0\uB3C4
+    \uD558\uB294 \uC804\uC124\uC758 \uB3CC\uC774\uB2E4"
+  ItemPrice: 100
+  ItemCount: 0
+  ItemGrade: 4
+  FairyType: 0
+  itemSlot: {fileID: 0}
+  requiredPieceCount: 5
+  currentPieceCount: 5

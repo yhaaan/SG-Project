@@ -20,13 +20,13 @@ public class CubeSlot : MonoBehaviour
     {
         float fillAmount = (float)item.currentPieceCount / item.requiredPieceCount;
         this.item = item;
-        cubeSlotImage.color = item.gradeColor()*new Color(0.5f,0.5f,0.5f,1f);
+        cubeSlotImage.color = item.GradeColor()*new Color(0.5f,0.5f,0.5f,1f);
         ItemImage.sprite = item.ItemSprite;
         ItemImage.color = Color.white * new Color(fillAmount, fillAmount, fillAmount, 1);
         PieceCountText.text = item.currentPieceCount + " / " + item.requiredPieceCount;
         if(item.currentPieceCount >= item.requiredPieceCount)
         {
-            cubeSlotImage.color = item.gradeColor();
+            cubeSlotImage.color = item.GradeColor();
             PieceCountText.text = "complete";
         }
     }
