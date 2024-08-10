@@ -9,7 +9,6 @@ public class FairyFarming : MonoBehaviour
 {
     
     public FairyData fairyData;
-    private FairyStatusSetting fss;
     public bool isFarming;
     [SerializeField]
     private float farmingTime;
@@ -20,27 +19,13 @@ public class FairyFarming : MonoBehaviour
     
     private void Awake()
     {
-        fss = FairyStatusSetting.instance;
-        SetFarmingTime();
-        SetProbabilityINT();
-        SetProbabilityLUK();
         fairyData.slotCount = 0;
     }
 
     private void Start()
     {
-        StartFarming();
     }
-
-    private void Update()
-    {
-        //test 키로 켜는게 아니라 대화로 여는거라 매개변수를 여기서 전달해야함
-        if (Input.GetKeyDown(KeyCode.F))
-        {
-            UIManager.instance.OnFairyInvenUI(fairyData);
-        }
-    }
-
+    
     public void StartFarming()
     {
         if (isFarming)
@@ -61,7 +46,7 @@ public class FairyFarming : MonoBehaviour
         Debug.Log("아이템을 찾기 시작합니다.");
         while (true)
         {
-            while (fairyData.slotCount >= fss.STR(fairyData.STR))
+            while (fairyData.slotCount >= FairyStatusSetting.instance.STR(fairyData.STR))
             {
                 Debug.Log("아이템을 더 이상 찾을 수 없습니다.");
                 isFarming = false;
@@ -88,23 +73,23 @@ public class FairyFarming : MonoBehaviour
         fairyData.slotCount++;
             
         //켜놧을때 아이템 갱신해줌 
-        if(UIManager.instance.FairyFarmingUI.activeSelf)
+        if(UIManager.instance.FairyFarmingUI.activeSelf && FairyBoxManager.instance.fairyData == fairyData)
             FairyBoxManager.instance.SetFairyBox(fairyData);
     }
     
-    public void SetFarmingTime()
+    private void SetFarmingTime()
     {
         farmingTime = FairyStatusSetting.instance.DEX(fairyData.DEX);
     } //시간을 설정함
-    public void SetProbabilityINT()
+    private void SetProbabilityINT()
     {
-        probabilityINT = fss.INT(fairyData.INT);
+        probabilityINT = FairyStatusSetting.instance.INT(fairyData.INT);
     } //등급 확률을 설정함
-    public void SetProbabilityLUK()
+    private void SetProbabilityLUK()
     {
-        probabilityLUK = fss.LUK(fairyData.LUK);
+        probabilityLUK =  FairyStatusSetting.instance.LUK(fairyData.LUK);
     } //개수 확률을 설정함
-    public ItemGrades GetItemGrade()
+    private ItemGrades GetItemGrade()
     {
         float randomPoint = Random.Range(0f, 1f);
         for (int i = 0; i < 5; i++)
@@ -121,7 +106,7 @@ public class FairyFarming : MonoBehaviour
         Debug.LogError("아이템 등급을 찾지 못했습니다.");
         return ItemGrades.노말;
     } //아이템 등급을 찾음
-    public int GetItemQuantity()
+    private int GetItemQuantity()
     {
         float randomPoint = Random.Range(0f, 1f);
         for (int i = 0; i < 5; i++)
@@ -138,4 +123,10 @@ public class FairyFarming : MonoBehaviour
         Debug.LogError("아이템 등급을 찾지 못했습니다.");
         return 0;
     } //아이템 개수를 찾음
+    
+    public void UnlockFairy()
+    {
+        fairyData.Locked = false;
+        StartFarming();
+    }
 }

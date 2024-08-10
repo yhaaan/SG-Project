@@ -204,29 +204,54 @@ public class BlessingManager : MonoBehaviour
             case 0:
                 if (currentFairyData.STR < 10)
                 {
+                    if (GameManager.instance.gold < fss.CostSTR(currentFairyData.STR))
+                    {
+                        InfoText.text  = "골드가 부족합니다!";
+                        return;
+                    }
                     currentFairyData.STR++;
                     SetFillBar(fillBars[0], currentFairyData.STR);
+                    GameManager.instance.gold -= fss.CostSTR(currentFairyData.STR);
                 }
                 break;
             case 1:
+                
                 if (currentFairyData.DEX < 10)
                 {
+                    if (GameManager.instance.gold < fss.CostDEX(currentFairyData.DEX))
+                    {
+                        InfoText.text = "골드가 부족합니다!";
+                        return;
+                    }
                     currentFairyData.DEX++;
                     SetFillBar(fillBars[1], currentFairyData.DEX);
+                    GameManager.instance.gold -= fss.CostDEX(currentFairyData.DEX);
                 }
                 break;
             case 2:
                 if (currentFairyData.INT < 10)
                 {
+                    if (GameManager.instance.gold < fss.CostINT(currentFairyData.INT))
+                    {
+                        InfoText.text = "골드가 부족합니다!";
+                        return;
+                    }
                     currentFairyData.INT++;
                     SetFillBar(fillBars[2], currentFairyData.INT);
+                    GameManager.instance.gold -= fss.CostINT(currentFairyData.INT);
                 }
                 break;
             case 3:
                 if (currentFairyData.LUK < 10)
                 {
+                    if (GameManager.instance.gold < fss.CostLUK(currentFairyData.LUK))
+                    {
+                        InfoText.text = "골드가 부족합니다!";
+                        return;
+                    }
                     currentFairyData.LUK++;
                     SetFillBar(fillBars[3], currentFairyData.LUK);
+                    GameManager.instance.gold -= fss.CostLUK(currentFairyData.LUK);
                 }
                 break;
         }

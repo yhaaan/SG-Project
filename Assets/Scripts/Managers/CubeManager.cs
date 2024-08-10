@@ -89,7 +89,6 @@ public class CubeManager : MonoBehaviour
         int i = 0;
         foreach (ItemData item in ItemManager.instance.itemDic[fairyType][currentItemGrades])
         {
-            Debug.Log(item.ItemName+i);
             cubeSlot[i].SetSlot(item);
             i++;
         }

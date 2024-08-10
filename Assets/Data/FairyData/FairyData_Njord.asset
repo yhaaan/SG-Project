@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   FairyType: 2
   Locked: 1
-  STR: 9
-  DEX: 9
-  INT: 9
-  LUK: 9
+  STR: 10
+  DEX: 10
+  INT: 10
+  LUK: 10
   slotCount: 0

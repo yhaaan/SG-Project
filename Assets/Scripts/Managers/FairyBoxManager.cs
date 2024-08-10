@@ -7,7 +7,7 @@ public class FairyBoxManager : MonoBehaviour
     public GameObject FairySlot;
     public GameObject LockSlot;
     
-    private FairyData fairyData;
+    public FairyData fairyData;
     
     private void Awake()
     {

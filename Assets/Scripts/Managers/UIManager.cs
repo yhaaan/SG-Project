@@ -1,15 +1,25 @@
 using System;
+using System.Net.Mime;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class UIManager : MonoBehaviour
 {
     public static UIManager instance;
-
+    public GameObject CurrentUI;
+    private FairyData currentFairyBox;
     [Header("UI")]
     public GameObject CubeUI;
     public GameObject FairyFarmingUI;
     public GameObject ItemInvenUI;
     public GameObject BlessingUI;
+    [Header("etc")]
+    public GameObject Background;
+    public GameObject EscBtn;
+    public GameObject ItemDetail;
+    [Header("HUD")]
+    public Text GoldText;
+    
     
     private void Awake()
     {
@@ -26,11 +36,17 @@ public class UIManager : MonoBehaviour
         FairyFarmingUI.SetActive(false);
         ItemInvenUI.SetActive(false);
         BlessingUI.SetActive(false);
+        Background.SetActive(false);
+        EscBtn.SetActive(false);
     }
     
     
     void Update()
     {
+        GoldText.text = GameManager.instance.gold+"G";
+
+
+        #region test
         if (Input.GetKeyDown(KeyCode.E))
         {
             OnCubeUI();
@@ -39,31 +55,86 @@ public class UIManager : MonoBehaviour
         {
             OnBlessingUI();
         }
+        //test 키로 켜는게 아니라 대화로 여는거라 매개변수를 여기서 전달해야함
+        if (Input.GetKeyDown(KeyCode.F1))
+        {
+            OnFairyInvenUI(BlessingManager.instance.fairyData[0]);
+        }
+        if (Input.GetKeyDown(KeyCode.F2))
+        {
+            OnFairyInvenUI(BlessingManager.instance.fairyData[1]);
+        }
+        if (Input.GetKeyDown(KeyCode.F3))
+        {
+            OnFairyInvenUI(BlessingManager.instance.fairyData[2]);
+        }
+
+        #endregion
         
+        if(Input.GetKeyDown(KeyCode.Escape))
+        {
+            ESC();
+        }
     }
 
+    public void ESC()
+    {
+        if (CurrentUI != null)
+        {
+            if(CurrentUI == CubeUI)
+                OnCubeUI();
+            else if(CurrentUI == FairyFarmingUI)
+                OnFairyInvenUI(currentFairyBox);
+            else if(CurrentUI == BlessingUI)
+                OnBlessingUI();
+            CurrentUI = null;
+        }
+    }
     public void OnCubeUI()
     {
-        CubeUI.SetActive(!CubeUI.activeSelf);
-        ItemInvenUI.SetActive(!ItemInvenUI.activeSelf);
+        OnEtc();
+        if(CubeUI.activeSelf)
+        {
+            CubeUI.SetActive(false);
+            ItemInvenUI.SetActive(false);
+            OffItemDetail();
+            return;
+        }
+        CurrentUI = CubeUI;
+        CubeUI.SetActive(true);
+        ItemInvenUI.SetActive(true);
     }
     public void OnFairyInvenUI(FairyData fairy)
     {
+        OnEtc();
         if (FairyFarmingUI.activeSelf)
         {
             FairyBoxManager.instance.CleanFairyBox();
             FairyFarmingUI.SetActive(false);
+            OffItemDetail();
             return;
         }
+        CurrentUI = FairyFarmingUI;
+        currentFairyBox = fairy;
         FairyFarmingUI.SetActive(true);
         FairyBoxManager.instance.SetFairyBox(fairy);
     }
     public void OnBlessingUI()
     {
+        OnEtc();
         BlessingUI.SetActive(!BlessingUI.activeSelf);
         BlessingManager.instance.InitSetting();
+        CurrentUI = BlessingUI;
     }
     
-   
-    
+    public void OnEtc()
+    {
+        Background.SetActive(!Background.activeSelf);
+        EscBtn.SetActive(!EscBtn.activeSelf);
+    }
+
+    public void OffItemDetail()
+    {
+        ItemDetail.SetActive(false);
+    }
 }

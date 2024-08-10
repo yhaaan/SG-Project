@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Animations;
@@ -17,6 +18,8 @@ public class Player : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if(GameManager.instance.StopPlayer)
+            return;
         Move();
         if (inputVec == Vector2.zero)
         {
@@ -36,6 +39,37 @@ public class Player : MonoBehaviour
 
     }
 
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("NPC"))
+        {
+            GameObject interactionObject = other.transform.gameObject;
+            DialogueManager.instance.currentNPC = interactionObject;
+            DialogueManager.instance.DisplayKeyboardUI(interactionObject,true);
+        }
+    }
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        if (other.CompareTag("NPC"))
+        {
+            
+            DialogueManager.instance.DisplayKeyboardUI(DialogueManager.instance.currentNPC,false);
+            DialogueManager.instance.currentNPC = null;
+
+        }
+    }
+    public void OnTalk()
+    {
+        if (DialogueManager.instance.currentNPC != null){
+            DialogueManager.instance.StartTalk(DialogueManager.instance.currentNPC.GetComponent<npc>());
+        }
+        /*
+        else if(DialogueManager.instance.isTalking)
+        {
+            DialogueManager.instance.NextTalk();
+        }
+        */
+    }
     void OnMove(InputValue value)
     {
         inputVec = value.Get<Vector2>();
