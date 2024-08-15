@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
@@ -8,6 +9,7 @@ public class CubeManager : MonoBehaviour
 {
     [Header("Current View Set")] 
     public GameObject cubeViewUi;
+    //public GameObject selectElementView;
     [FormerlySerializedAs("currentElementTypes")] public FairyTypes currentFairyTypes;
     public ItemGrades currentItemGrades = ItemGrades.노말;
     
@@ -24,10 +26,7 @@ public class CubeManager : MonoBehaviour
         cubeSlot = cubeSlots.GetComponentsInChildren<CubeSlot>();
     }
     
-    private void Start()
-    {
-        cubeViewUi.SetActive(false);
-    }
+    
     public void FriggView()
     {
         elementText.text = "프리그의 결의";

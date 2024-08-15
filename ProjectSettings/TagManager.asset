@@ -6,6 +6,7 @@ TagManager:
   tags:
   - ItemSlot
   - NPC
+  - Cube
   layers:
   - Default
   - TransparentFX

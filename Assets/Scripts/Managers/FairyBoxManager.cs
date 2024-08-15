@@ -32,6 +32,11 @@ public class FairyBoxManager : MonoBehaviour
         }
         
         //fairyBox에 fairy의 아이템을 넣어줌
+        InputFairyItems(fairy);
+    }
+
+    public void InputFairyItems(FairyData fairy)
+    {
         for(int i = 0; i < fairy.slotCount; i++)
         {
             ItemSlot slot = fairyBox.transform.GetChild(i).GetComponent<ItemSlot>();
@@ -49,5 +54,6 @@ public class FairyBoxManager : MonoBehaviour
         fairyData.slotCount = 0;
         fairyData.FindItems.Clear();
         ItemInventoryManager.instance.InitInventory();
+        FairyManager.instance.StartFarming(fairyData);
     }
 }

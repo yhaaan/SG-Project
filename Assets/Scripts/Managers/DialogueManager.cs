@@ -15,6 +15,7 @@ public class DialogueManager : MonoBehaviour
     public GameObject KeyboardUI;
     
     public bool isTalking = false;
+    public bool lockNextTalk = false;
     public GameObject dialogueBox;
     [SerializeField]
     private Button yesButton;
@@ -77,6 +78,7 @@ public class DialogueManager : MonoBehaviour
     }
     private void NextTalk()
     {
+        
         if(!canNextTalk) //대사 출력 안끝나면 못 넘어감
             return;
         if(index == -1) //대화 끝
@@ -87,22 +89,23 @@ public class DialogueManager : MonoBehaviour
         Talking(index);
         canNextTalk = false;
     }
-    private void EndTalk()
+    public void EndTalk()
     {
         GameManager.instance.StopPlayer = false;    // 1. 플레이어 움직임
         dialogueText.text = "";         // 2. 대화창 초기화
         dialogueBox.SetActive(false);   // 3. 대화창 비활성화
         canNextTalk = false;            // 4. 대화 진행 가능 상태 초기화
         isTalking = false;               // 5. 대화 종료
+        lockNextTalk = false;
     }
     private void Talking(int idx)
     {
         
         nextIcon.SetActive(false);
         dialogueText.text = "";
-        dialogueText.DOText(texts[idx], 0.5f).onComplete = () =>
+        dialogueText.DOText(texts[idx], 0.2f).onComplete = () =>
         {
-            if(yesButton.gameObject.activeSelf)
+            if(lockNextTalk)
                 return;
             canNextTalk = true;
             nextIcon.SetActive(true);
@@ -124,16 +127,20 @@ public class DialogueManager : MonoBehaviour
         noButton.gameObject.SetActive(true);
         yesButton.transform.GetComponentInChildren<Text>().text = yesText;
         noButton.transform.GetComponentInChildren<Text>().text = noText;
-        canNextTalk = false;
-        nextIcon.SetActive(false);
+        LockNextTalk();
     }
-
+    
+    public void LockNextTalk()
+    {
+        lockNextTalk = true;
+    }
     public void YesBtnEvent(int num)
     {
         yesButton.onClick.AddListener(() =>
         {
             SetIndex(num);
             canNextTalk = true;
+            lockNextTalk = false;
             NextTalk();
             yesButton.gameObject.SetActive(false);
             noButton.gameObject.SetActive(false);
@@ -146,6 +153,7 @@ public class DialogueManager : MonoBehaviour
         {
             SetIndex(num);
             canNextTalk = true;
+            lockNextTalk = false;
             NextTalk();
             yesButton.gameObject.SetActive(false);
             noButton.gameObject.SetActive(false);

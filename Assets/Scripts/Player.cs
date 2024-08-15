@@ -9,19 +9,17 @@ public class Player : MonoBehaviour
     public float speed;
     private Vector2 inputVec;
     private Animator animator;
-    
+    private Rigidbody2D rigid;
     void Start()
     {
         animator = GetComponent<Animator>();
+        rigid = GetComponent<Rigidbody2D>();
     }
 
     // Update is called once per frame
     void Update()
     {
-        if(GameManager.instance.StopPlayer)
-            return;
-        Move();
-        if (inputVec == Vector2.zero)
+        if (inputVec == Vector2.zero || GameManager.instance.StopPlayer)
         {
             animator.SetBool("IsMoving", false);
             return;   
@@ -35,8 +33,13 @@ public class Player : MonoBehaviour
             animator.SetInteger("Direction", 0); //동 
         else if (inputVec.x < 0)
             animator.SetInteger("Direction", 1); //서
-        
+    }
 
+    private void FixedUpdate()
+    {
+        if(GameManager.instance.StopPlayer)
+            return;
+        Move();
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -52,23 +55,17 @@ public class Player : MonoBehaviour
     {
         if (other.CompareTag("NPC"))
         {
-            
             DialogueManager.instance.DisplayKeyboardUI(DialogueManager.instance.currentNPC,false);
             DialogueManager.instance.currentNPC = null;
-
         }
     }
     public void OnTalk()
     {
+        if(GameManager.instance.StopTalk)
+            return;
         if (DialogueManager.instance.currentNPC != null){
             DialogueManager.instance.StartTalk(DialogueManager.instance.currentNPC.GetComponent<npc>());
         }
-        /*
-        else if(DialogueManager.instance.isTalking)
-        {
-            DialogueManager.instance.NextTalk();
-        }
-        */
     }
     void OnMove(InputValue value)
     {

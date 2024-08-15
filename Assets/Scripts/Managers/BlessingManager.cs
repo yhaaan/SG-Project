@@ -186,7 +186,6 @@ public class BlessingManager : MonoBehaviour
         SetFillBar(fillBars[3], currentFairyData.LUK);
     }
     
-    
     //SetStatBars()에서 사용
     private void SetFillBar(GameObject fillBar, int level)
     {

@@ -11,7 +11,9 @@ public class FairyFarming : MonoBehaviour
     public FairyData fairyData;
     public bool isFarming;
     [SerializeField]
-    private float farmingTime;
+    private float farmingTime; //파밍에 걸리는 시간
+    public float remainingTime; //파밍까지 남은시간
+    public float savedTime; //저장된 시간
     private List<float> probabilityINT;
     private List<float> probabilityLUK;
     //높은 등급의 아이템을 찾을 확률 LevelPoint에 영향을 받음
@@ -24,6 +26,27 @@ public class FairyFarming : MonoBehaviour
 
     private void Start()
     {
+    }
+
+    public void SaveTimeProcessing()
+    {
+        if(fairyData.Locked) return;
+        SetFarmingTime();
+        savedTime = GameManager.instance.savedTime;
+        savedTime += farmingTime - remainingTime;
+        int itemCount = (int)(savedTime / farmingTime);
+        remainingTime = farmingTime - (savedTime % farmingTime);
+        Debug.Log(savedTime +"초 "+ itemCount+"개");
+        for (int i = 0; i < itemCount; i++)
+        {
+            if (fairyData.slotCount >= FairyStatusSetting.instance.STR(fairyData.STR))
+            {
+                Debug.Log((i+1)+"개의 아이템을 찾음.");
+                return;
+            }
+            GetItem();
+        }
+        StartFarming();
     }
     
     public void StartFarming()
@@ -38,26 +61,30 @@ public class FairyFarming : MonoBehaviour
     }
     public void StopFarming()
     {
-        StopCoroutine(FindItems());
         isFarming = false;
     }
     IEnumerator FindItems()
     {
-        Debug.Log("아이템을 찾기 시작합니다.");
+        Debug.Log(fairyData.FairyType+" 파밍 시작");
         while (true)
         {
-            while (fairyData.slotCount >= FairyStatusSetting.instance.STR(fairyData.STR))
+            if(isFarming == false) yield break;
+            while (fairyData.slotCount >= FairyStatusSetting.instance.STR(fairyData.STR)) //슬롯 꽉차면 파밍 종료
             {
                 Debug.Log("아이템을 더 이상 찾을 수 없습니다.");
                 isFarming = false;
                 yield break;
             }
-            SetFarmingTime();
-            yield return new WaitForSeconds(farmingTime);
+            SetFarmingTime(); //파밍 시간 설정
+            if(remainingTime <= 0) remainingTime = farmingTime;
+            while (remainingTime > 0)
+            {
+                remainingTime -= Time.deltaTime;
+                yield return null; //다음 프레임까지 대기
+            }
             GetItem();
         }
     }
-
     public void GetItem()
     {
         SetProbabilityINT();
@@ -74,9 +101,11 @@ public class FairyFarming : MonoBehaviour
             
         //켜놧을때 아이템 갱신해줌 
         if(UIManager.instance.FairyFarmingUI.activeSelf && FairyBoxManager.instance.fairyData == fairyData)
-            FairyBoxManager.instance.SetFairyBox(fairyData);
+            FairyBoxManager.instance.InputFairyItems(fairyData);
     }
+
     
+    #region SetParameters
     private void SetFarmingTime()
     {
         farmingTime = FairyStatusSetting.instance.DEX(fairyData.DEX);
@@ -105,7 +134,7 @@ public class FairyFarming : MonoBehaviour
         }
         Debug.LogError("아이템 등급을 찾지 못했습니다.");
         return ItemGrades.노말;
-    } //아이템 등급을 찾음
+    } //아이템 등급을 뽑음
     private int GetItemQuantity()
     {
         float randomPoint = Random.Range(0f, 1f);
@@ -122,11 +151,7 @@ public class FairyFarming : MonoBehaviour
         }
         Debug.LogError("아이템 등급을 찾지 못했습니다.");
         return 0;
-    } //아이템 개수를 찾음
+    } //아이템 개수를 뽑음
+    #endregion
     
-    public void UnlockFairy()
-    {
-        fairyData.Locked = false;
-        StartFarming();
-    }
 }

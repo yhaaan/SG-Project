@@ -15,7 +15,7 @@ MonoBehaviour:
   ItemID: 5
   ItemSprite: {fileID: -1885799512, guid: 73c0d99e1b401c34da2dcfb2deb9ae1d, type: 3}
   ItemName: "\uAD6C\uB9AC \uC8FC\uAD34"
-  ItemDescription: "\uAD6C\uB9AC\uB85C \uB9CC\uB4E0 \uC8FC\uAD34\uB2E4 \uC870\uAE08
+  ItemDescription: "\uAD6C\uB9AC\uB85C \uB9CC\uB4E0 \uC8FC\uAD34\uB2E4 \n\uC870\uAE08
     \uB2E8\uB2E8\uD574 \uBCF4\uC778\uB2E4"
   ItemPrice: 100
   ItemCount: 0
@@ -23,4 +23,4 @@ MonoBehaviour:
   FairyType: 0
   itemSlot: {fileID: 0}
   requiredPieceCount: 5
-  currentPieceCount: 5
+  currentPieceCount: 0

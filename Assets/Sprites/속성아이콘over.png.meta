@@ -113,7 +113,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: "\uC18D\uC131\uC544\uC774\uCF58over_0"
+      name: Frigg_Over
       rect:
         serializedVersion: 2
         x: 0
@@ -121,7 +121,7 @@ TextureImporter:
         width: 30
         height: 30
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -135,7 +135,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: "\uC18D\uC131\uC544\uC774\uCF58over_1"
+      name: Njord_Over
       rect:
         serializedVersion: 2
         x: 30
@@ -143,7 +143,7 @@ TextureImporter:
         width: 30
         height: 30
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -157,7 +157,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: "\uC18D\uC131\uC544\uC774\uCF58over_2"
+      name: Nanna_Over
       rect:
         serializedVersion: 2
         x: 60
@@ -165,7 +165,7 @@ TextureImporter:
         width: 30
         height: 30
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -179,7 +179,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: "\uC18D\uC131\uC544\uC774\uCF58over_3"
+      name: None_over
       rect:
         serializedVersion: 2
         x: 90
@@ -187,7 +187,7 @@ TextureImporter:
         width: 30
         height: 30
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -212,10 +212,10 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      "\uC18D\uC131\uC544\uC774\uCF58over_0": 4802570323430056496
-      "\uC18D\uC131\uC544\uC774\uCF58over_1": -348816187
-      "\uC18D\uC131\uC544\uC774\uCF58over_2": 1424028503
-      "\uC18D\uC131\uC544\uC774\uCF58over_3": 1545182539
+      Frigg_Over: 4802570323430056496
+      Nanna_Over: 1424028503
+      Njord_Over: -348816187
+      None_over: 1545182539
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -15,7 +15,8 @@ MonoBehaviour:
   ItemID: 50
   ItemSprite: {fileID: -516953006861150626, guid: bb06495ae0c256d4db48a7403ed6764e, type: 3}
   ItemName: "\uC870\uAC1C\uAECD\uC9C8"
-  ItemDescription: "\uD3C9\uBC94\uD55C \uB3CC\uC774\uB2E4"
+  ItemDescription: "\uBC14\uB2F7\uAC00\uC5D0\uC11C \uD754\uD788 \uBC1C\uACAC\uB418\uB294
+    \uC870\uAC1C\uAECD\uC9C8\uC774\uB2E4"
   ItemPrice: 100
   ItemCount: 0
   ItemGrade: 0

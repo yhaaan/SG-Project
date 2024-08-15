@@ -17,7 +17,7 @@ MonoBehaviour:
   ItemName: "\uCCA0 \uC8FC\uAD34"
   ItemDescription: "\uCCA0\uB85C \uB9CC\uB4E0 \uC8FC\uAD34\uB2E4"
   ItemPrice: 100
-  ItemCount: 1
+  ItemCount: 0
   ItemGrade: 0
   FairyType: 0
   itemSlot: {fileID: 0}

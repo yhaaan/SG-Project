@@ -7,7 +7,7 @@ public class QuestList : MonoBehaviour
     public GameManager gm;
     public void TutorialQuest()
     {
-        StartCoroutine(GetGold(5000));
+        GetGold(5000);
     }
 
     public void UnLockFrigg()
@@ -24,17 +24,34 @@ public class QuestList : MonoBehaviour
         }
     }
 
-
-    
-    
-    
-    
-    IEnumerator GetGold(int gold)
+    public void GetGold(int gold)
     {
-        for(int i=0; i<gold/10 ; i++)
+        StartCoroutine(GoldUp(gold));
+    }
+    public void PayGold(int gold)
+    {
+        StartCoroutine(GoldDown(gold));
+    }
+    
+    
+    
+    
+    IEnumerator GoldUp(int gold)
+    {
+        for(int i=0; i<gold/100 ; i++)
         {
-            GameManager.instance.gold += 10;
+            gm.gold += 100;
             yield return new WaitForSeconds(0.001f);
         }
     }
+    
+    IEnumerator GoldDown(int gold)
+    {
+        for(int i=0; i<gold/100 ; i++)
+        {
+            gm.gold -= 100;
+            yield return new WaitForSeconds(0.001f);
+        }
+    }
+    
 }

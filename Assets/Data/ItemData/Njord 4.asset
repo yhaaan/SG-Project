@@ -14,10 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ItemID: 54
   ItemSprite: {fileID: -4386760025961088734, guid: bb06495ae0c256d4db48a7403ed6764e, type: 3}
-  ItemName: "\uBC14\uB2E4 \uC4F0\uB808\uAE30"
-  ItemDescription: "\uD3C9\uBC94\uD55C \uB3CC\uC774\uB2E4"
+  ItemName: "\uBC84\uB824\uC9C4 \uD398\uD2B8\uBCD1"
+  ItemDescription: "\uB204\uAD70\uAC00 \uBA39\uACE0 \uBC84\uB9B0 \uCF5C\uB77C\uB2E4\n\uC4F0\uB808\uAE30\uB294
+    \uC4F0\uB808\uAE30\uD1B5\uC5D0!"
   ItemPrice: 100
-  ItemCount: 0
+  ItemCount: 3
   ItemGrade: 0
   FairyType: 2
   itemSlot: {fileID: 0}

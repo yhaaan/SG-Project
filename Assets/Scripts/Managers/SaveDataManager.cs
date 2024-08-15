@@ -5,9 +5,20 @@ using System.Collections.Generic;
 public class SaveDataManager : MonoBehaviour
 {
     public static SaveDataManager instance;
+    [SerializeField]
+    private GameObject npcList;
     private void Awake()
     {
         instance = this;
+        npcList = GameObject.Find("NPC");
+    }
+    
+    
+
+    public void OnApplicationQuit()
+    {
+        if(GameManager.instance.StopSave) return;
+        SaveData();
     }
 
     public void DeleteData()
@@ -17,17 +28,54 @@ public class SaveDataManager : MonoBehaviour
     }
     public void SaveData()
     {
+        PlayerPrefs.SetInt("SaveData",1); //세이브 데이터의 존재 유무의 데이터 
+        PlayerPrefs.SetInt("Gold", GameManager.instance.gold);
         SaveItemData();
         SaveFairyData();
+        SaveQuitTime();
+        SaveFarmingTime();
+        SaveNpcData();
+        PlayerPrefs.Save();
         Debug.Log("저장 완료");
     }
     
     public void LoadData()
     {
+        if (PlayerPrefs.GetInt("SaveData", 0) == 0)
+        {
+            Debug.Log("저장된 데이터가 없습니다.");
+            return;
+        }
+        GameManager.instance.gold = PlayerPrefs.GetInt("Gold", 0);
         LoadItemData();
         LoadFairyData();
+        LoadQuitTime();
+        LoadFarmingTime();
+        LoadNpcData();
         Debug.Log("불러오기 완료");
     }
+
+    #region SaveData
+    
+    //종료 시간 저장
+    public void SaveQuitTime()
+    {
+        DateTime quitTime = DateTime.Now;
+        string quitTimeString = quitTime.ToString("o");
+        PlayerPrefs.SetString("QuitTime", quitTimeString);
+        Debug.Log("저장한 시간 : " + quitTimeString);
+    }
+
+    public void SaveFarmingTime()
+    {
+        foreach (FairyFarming fairy in FairyManager.instance.fairyFarmings)
+        {
+            if(fairy.fairyData.Locked) continue;
+            PlayerPrefs.SetFloat(fairy.fairyData.FairyType+"_RemainingTime", fairy.remainingTime);
+        }
+    }
+
+    //아이템 데이터 저장
     public void SaveItemData()
     {
         foreach (var item in ItemManager.instance.itemDatas)
@@ -37,10 +85,12 @@ public class SaveDataManager : MonoBehaviour
         }    
     }
 
+    //페어리 데이터 저장 , 페어리 파밍 아이템 저장 
     public void SaveFairyData()
     {
         foreach (FairyData fairy in BlessingManager.instance.fairyData)
         {
+            PlayerPrefs.SetInt(fairy.FairyType+"_Locked", fairy.Locked ? 1 : 0);
             if(fairy.Locked) continue;
             PlayerPrefs.SetInt(fairy.FairyType+"_STR", fairy.STR); //
             PlayerPrefs.SetInt(fairy.FairyType+"_DEX", fairy.DEX); //
@@ -57,7 +107,37 @@ public class SaveDataManager : MonoBehaviour
         }
     }
 
-    
+    public void SaveNpcData()
+    {
+        foreach(var npc in npcList.GetComponentsInChildren<npc>())
+        {
+            PlayerPrefs.SetInt(npc.NPC_name+"_Index", npc.dialogueIndex);
+        }
+    }
+
+    #endregion
+
+    #region LoadData
+    public void LoadQuitTime()
+    {
+        string quitTimeString = PlayerPrefs.GetString("QuitTime", "");
+        DateTime quitTime = DateTime.Parse(quitTimeString);
+        TimeSpan timeSpan = DateTime.Now - quitTime;
+        int savedTime = (int)timeSpan.TotalSeconds;
+        GameManager.instance.savedTime = savedTime;
+        Debug.Log(DateTime.Now+"     "+quitTime);
+        Debug.Log("저장된 시간 : " + savedTime);
+        
+    }
+    public void LoadFarmingTime()
+    {
+        foreach (FairyFarming fairy in FairyManager.instance.fairyFarmings)
+        {
+            if(fairy.fairyData.Locked) continue;
+            fairy.remainingTime = PlayerPrefs.GetFloat(fairy.fairyData.FairyType+"_RemainingTime", FairyStatusSetting.instance.DEX(fairy.fairyData.DEX));
+            fairy.SaveTimeProcessing(); // 일 단 여기다 둬 .....
+        }
+    }
     public void LoadItemData()
     {
         foreach (var item in ItemManager.instance.itemDatas)
@@ -70,6 +150,7 @@ public class SaveDataManager : MonoBehaviour
     {
         foreach (FairyData fairy in BlessingManager.instance.fairyData)
         {
+            fairy.Locked = PlayerPrefs.GetInt(fairy.FairyType+"_Locked", 1) == 1;
             if(fairy.Locked) continue;
             fairy.STR = PlayerPrefs.GetInt(fairy.FairyType+"_STR", 0);
             fairy.DEX = PlayerPrefs.GetInt(fairy.FairyType+"_DEX", 0);
@@ -83,4 +164,15 @@ public class SaveDataManager : MonoBehaviour
             }
         }
     }
+    public void LoadNpcData()
+    {
+        foreach(var npc in npcList.GetComponentsInChildren<npc>())
+        {
+            npc.SetIndex(PlayerPrefs.GetInt(npc.NPC_name+"_Index", 0));
+        }
+    }
+
+    #endregion
+    //npc 인덱스도 저장해야함
+    
 }

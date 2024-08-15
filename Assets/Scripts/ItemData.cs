@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public enum ItemGrades
@@ -8,6 +9,7 @@ public enum ItemGrades
     유니크,
     레전더리
 }
+[Serializable]
 public enum FairyTypes
 {
     Frigg,
@@ -27,6 +29,7 @@ public class ItemData : ScriptableObject
     public int ItemID;
     public Sprite ItemSprite;
     public string ItemName;
+    [TextArea]
     public string ItemDescription;
     public int ItemPrice;
     public int ItemCount;

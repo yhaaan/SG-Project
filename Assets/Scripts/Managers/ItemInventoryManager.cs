@@ -116,8 +116,8 @@ public class ItemInventoryManager : MonoBehaviour
     public void OnItemDetail(ItemData itemData , ItemSlot itemSlot)
     {
         itemDetail.SetActive(true);
-        itemDetail.transform.position = itemSlot.transform.position + new Vector3(0,150,0);
-        if(itemSlot.transform.position.y > 500) itemDetail.transform.position = itemSlot.transform.position + new Vector3(0,-150,0);
+        itemDetail.transform.position = itemSlot.transform.position + new Vector3(0,200,0);
+        if(itemSlot.transform.position.y > 500) itemDetail.transform.position = itemSlot.transform.position + new Vector3(0,-200,0);
         /*
         if(itemSlot.transform.position.x > 1000) itemDetail.transform.position = itemSlot.transform.position + new Vector3(-300,100,0);
         else itemDetail.transform.position = itemSlot.transform.position + new Vector3(300,100,0);

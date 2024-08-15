@@ -15,7 +15,6 @@ public class UIManager : MonoBehaviour
     public GameObject BlessingUI;
     [Header("etc")]
     public GameObject Background;
-    public GameObject EscBtn;
     public GameObject ItemDetail;
     [Header("HUD")]
     public Text GoldText;
@@ -37,7 +36,6 @@ public class UIManager : MonoBehaviour
         ItemInvenUI.SetActive(false);
         BlessingUI.SetActive(false);
         Background.SetActive(false);
-        EscBtn.SetActive(false);
     }
     
     
@@ -83,8 +81,11 @@ public class UIManager : MonoBehaviour
         {
             if(CurrentUI == CubeUI)
                 OnCubeUI();
-            else if(CurrentUI == FairyFarmingUI)
+            else if (CurrentUI == FairyFarmingUI)
+            {
                 OnFairyInvenUI(currentFairyBox);
+                DialogueManager.instance.EndTalk();
+            }
             else if(CurrentUI == BlessingUI)
                 OnBlessingUI();
             CurrentUI = null;
@@ -98,10 +99,17 @@ public class UIManager : MonoBehaviour
             CubeUI.SetActive(false);
             ItemInvenUI.SetActive(false);
             OffItemDetail();
+            GameManager.instance.StopPlayer = false;
+            GameManager.instance.StopTalk = false;
             return;
         }
         CurrentUI = CubeUI;
         CubeUI.SetActive(true);
+        CubeUI.transform.Find("SelectElementView").gameObject.SetActive(true);
+        CubeUI.transform.Find("CubeView").gameObject.SetActive(false);
+        GameManager.instance.StopPlayer = true;
+        GameManager.instance.StopTalk = true;
+
         ItemInvenUI.SetActive(true);
     }
     public void OnFairyInvenUI(FairyData fairy)
@@ -122,6 +130,8 @@ public class UIManager : MonoBehaviour
     public void OnBlessingUI()
     {
         OnEtc();
+        GameManager.instance.StopPlayer = !GameManager.instance.StopPlayer;
+        GameManager.instance.StopTalk = !GameManager.instance.StopTalk;
         BlessingUI.SetActive(!BlessingUI.activeSelf);
         BlessingManager.instance.InitSetting();
         CurrentUI = BlessingUI;
@@ -130,7 +140,6 @@ public class UIManager : MonoBehaviour
     public void OnEtc()
     {
         Background.SetActive(!Background.activeSelf);
-        EscBtn.SetActive(!EscBtn.activeSelf);
     }
 
     public void OffItemDetail()
