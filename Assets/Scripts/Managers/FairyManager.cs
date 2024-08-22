@@ -20,11 +20,7 @@ public class FairyManager : MonoBehaviour
     {
         instance = this;
     }
-
-    public void Test(int i)
-    {
-        UnlockFairyEvent.Invoke(i);
-    }
+    
     public void StartFarming(FairyData fairyData)
     {
         fairyFarmings[(int)fairyData.FairyType].StartFarming();
@@ -35,6 +31,11 @@ public class FairyManager : MonoBehaviour
     {
         fairyDatas[fairy].Locked = false;
         fairyFarmings[fairy].StartFarming();
+        FairyBtnUnlock(fairy);
+    }
+
+    public void FairyBtnUnlock(int fairy)
+    {
         UnlockFairyEvent?.Invoke(fairy);
     }
     

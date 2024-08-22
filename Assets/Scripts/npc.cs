@@ -21,7 +21,7 @@ public class Dialogue
 public class npc : MonoBehaviour
 {  
     [SerializeField]
-    private Dialogue[] dialogues;
+    public Dialogue[] dialogues;
     public int dialogueIndex;
     public string NPC_name;
     public Sprite NPC_sprite;

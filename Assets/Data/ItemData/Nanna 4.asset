@@ -16,10 +16,10 @@ MonoBehaviour:
   ItemSprite: {fileID: 1881299803101806006, guid: e0911c3f6c2bd4340ad02c3510585abb, type: 3}
   ItemName: "\uD3C9\uBC94\uD55C \uB3C4\uD1A0\uB9AC"
   ItemDescription: "\uD3C9\uBC94\uD55C \uB3CC\uC774\uB2E4"
-  ItemPrice: 100
+  ItemPrice: 1700
   ItemCount: 0
   ItemGrade: 0
   FairyType: 1
   itemSlot: {fileID: 0}
-  requiredPieceCount: 5
+  requiredPieceCount: 3
   currentPieceCount: 0

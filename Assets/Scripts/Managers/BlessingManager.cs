@@ -122,25 +122,25 @@ public class BlessingManager : MonoBehaviour
                 {
                     LevelText.text = "LV.MAX";
                     BeforeText.text = "1개 " + fss.LUK(currentFairyData.LUK)[0]*100 + "%\n" +
-                                      "2개 " + fss.LUK(currentFairyData.LUK)[1]*100 + "%\n" +
-                                      "3개 " + fss.LUK(currentFairyData.LUK)[2]*100 + "%\n" +
-                                      "4개 " + fss.LUK(currentFairyData.LUK)[3]*100 + "%\n" +
-                                      "5개 " + fss.LUK(currentFairyData.LUK)[4]*100 + "%";
+                                      "3~4개 " + fss.LUK(currentFairyData.LUK)[1]*100 + "%\n" +
+                                      "6~7개 " + fss.LUK(currentFairyData.LUK)[2]*100 + "%\n" +
+                                      "9~10개 " + fss.LUK(currentFairyData.LUK)[3]*100 + "%\n" +
+                                      "15개 " + fss.LUK(currentFairyData.LUK)[4]*100 + "%";
                     AfterText.text = "";
                     CostText.text = "";
                     return;
                 }
                 LevelText.text = "LV."+currentFairyData.LUK+"  →  LV."+(currentFairyData.LUK+1);
                 BeforeText.text = "1개 " + fss.LUK(currentFairyData.LUK)[0]*100 + "%\n" +
-                                  "2개 " + fss.LUK(currentFairyData.LUK)[1]*100 + "%\n" +
-                                  "3개 " + fss.LUK(currentFairyData.LUK)[2]*100 + "%\n" +
-                                  "4개 " + fss.LUK(currentFairyData.LUK)[3]*100 + "%\n" +
-                                  "5개 " + fss.LUK(currentFairyData.LUK)[4]*100 + "%";
+                                  "3~4개 " + fss.LUK(currentFairyData.LUK)[1]*100 + "%\n" +
+                                  "6~7개 " + fss.LUK(currentFairyData.LUK)[2]*100 + "%\n" +
+                                  "9~10개 " + fss.LUK(currentFairyData.LUK)[3]*100 + "%\n" +
+                                  "15개 " + fss.LUK(currentFairyData.LUK)[4]*100 + "%";
                 AfterText.text = "1개 " + fss.LUK(currentFairyData.LUK+1)[0]*100 + "%\n" +
-                                 "2개 " + fss.LUK(currentFairyData.LUK+1)[1]*100 + "%\n" +
-                                 "3개 " + fss.LUK(currentFairyData.LUK+1)[2]*100 + "%\n" +
-                                 "4개 " + fss.LUK(currentFairyData.LUK+1)[3]*100 + "%\n" +
-                                 "5개 " + fss.LUK(currentFairyData.LUK+1)[4]*100 + "%";
+                                 "3~4개 " + fss.LUK(currentFairyData.LUK+1)[1]*100 + "%\n" +
+                                 "6~7개 " + fss.LUK(currentFairyData.LUK+1)[2]*100 + "%\n" +
+                                 "9~10개 " + fss.LUK(currentFairyData.LUK+1)[3]*100 + "%\n" +
+                                 "15개 " + fss.LUK(currentFairyData.LUK+1)[4]*100 + "%";
                 CostText.text = "비용 : "+fss.CostLUK(currentFairyData.LUK)+"G";
                 break;
             case 4://default
@@ -154,6 +154,7 @@ public class BlessingManager : MonoBehaviour
     
     public void SetFairyBlessing(FairyData fairy)
     {
+        AudioManager.instance.PlaySfx(AudioManager.Sfx.Click);
         currentFairyData = fairy;
         SetTextAndColor();
         SetStatBars();
@@ -205,53 +206,65 @@ public class BlessingManager : MonoBehaviour
                 {
                     if (GameManager.instance.gold < fss.CostSTR(currentFairyData.STR))
                     {
-                        InfoText.text  = "골드가 부족합니다!";
+                        AudioManager.instance.PlaySfx(AudioManager.Sfx.Denied);
+                        InfoText.text = "골드가 부족합니다!";
                         return;
                     }
+                    AudioManager.instance.PlaySfx(AudioManager.Sfx.LevelUp);
                     currentFairyData.STR++;
                     SetFillBar(fillBars[0], currentFairyData.STR);
-                    GameManager.instance.gold -= fss.CostSTR(currentFairyData.STR);
+                    GameManager.instance.PayGold(fss.CostSTR(currentFairyData.STR));
                 }
+                else AudioManager.instance.PlaySfx(AudioManager.Sfx.Denied);
                 break;
             case 1:
                 
                 if (currentFairyData.DEX < 10)
                 {
+                    
                     if (GameManager.instance.gold < fss.CostDEX(currentFairyData.DEX))
                     {
+                        AudioManager.instance.PlaySfx(AudioManager.Sfx.Denied);
                         InfoText.text = "골드가 부족합니다!";
                         return;
                     }
+                    AudioManager.instance.PlaySfx(AudioManager.Sfx.LevelUp);
                     currentFairyData.DEX++;
                     SetFillBar(fillBars[1], currentFairyData.DEX);
-                    GameManager.instance.gold -= fss.CostDEX(currentFairyData.DEX);
-                }
+                    GameManager.instance.PayGold(fss.CostDEX(currentFairyData.DEX));
+                }else AudioManager.instance.PlaySfx(AudioManager.Sfx.Denied);
                 break;
             case 2:
                 if (currentFairyData.INT < 10)
                 {
+                   
                     if (GameManager.instance.gold < fss.CostINT(currentFairyData.INT))
                     {
+                        AudioManager.instance.PlaySfx(AudioManager.Sfx.Denied);
                         InfoText.text = "골드가 부족합니다!";
                         return;
                     }
+                    AudioManager.instance.PlaySfx(AudioManager.Sfx.LevelUp);
                     currentFairyData.INT++;
                     SetFillBar(fillBars[2], currentFairyData.INT);
-                    GameManager.instance.gold -= fss.CostINT(currentFairyData.INT);
-                }
+                    GameManager.instance.PayGold(fss.CostINT(currentFairyData.INT));
+                }else AudioManager.instance.PlaySfx(AudioManager.Sfx.Denied);
                 break;
             case 3:
                 if (currentFairyData.LUK < 10)
                 {
+                    
                     if (GameManager.instance.gold < fss.CostLUK(currentFairyData.LUK))
                     {
+                        AudioManager.instance.PlaySfx(AudioManager.Sfx.Denied);
                         InfoText.text = "골드가 부족합니다!";
                         return;
                     }
+                    AudioManager.instance.PlaySfx(AudioManager.Sfx.LevelUp);
                     currentFairyData.LUK++;
                     SetFillBar(fillBars[3], currentFairyData.LUK);
-                    GameManager.instance.gold -= fss.CostLUK(currentFairyData.LUK);
-                }
+                    GameManager.instance.PayGold(fss.CostLUK(currentFairyData.LUK));
+                }else AudioManager.instance.PlaySfx(AudioManager.Sfx.Denied);
                 break;
         }
     }

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem.Interactions;
 
 public class FairyBoxManager : MonoBehaviour
 {
@@ -46,6 +47,12 @@ public class FairyBoxManager : MonoBehaviour
     
     public void GetFairyItemsButton()
     {
+        if (fairyData.slotCount == 0)
+        {
+            AudioManager.instance.PlaySfx(AudioManager.Sfx.Denied);
+            return;
+        }
+        AudioManager.instance.PlaySfx(AudioManager.Sfx.Take);
         for (int i = 0; i < fairyData.slotCount; i++)
         {
             ItemManager.instance.itemDatas[fairyData.FindItems[i].Item1].ItemCount += fairyData.FindItems[i].Item2;

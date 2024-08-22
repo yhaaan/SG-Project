@@ -84,6 +84,7 @@ public class CubeManager : MonoBehaviour
 
     public void SetSlotType(FairyTypes fairyType)
     {
+        AudioManager.instance.PlaySfx(AudioManager.Sfx.Click);
         currentFairyTypes = fairyType;
         int i = 0;
         foreach (ItemData item in ItemManager.instance.itemDic[fairyType][currentItemGrades])
@@ -95,6 +96,7 @@ public class CubeManager : MonoBehaviour
     }
     public void SetSlotGrade(ItemGrades itemGrade)
     {
+        AudioManager.instance.PlaySfx(AudioManager.Sfx.Click);
         currentItemGrades = itemGrade;
         int i = 0;
         foreach (ItemData item in ItemManager.instance.itemDic[currentFairyTypes][itemGrade])

@@ -17,6 +17,11 @@ public class ElementButton : MonoBehaviour
 
     }
 
+    private void OnEnable()
+    {
+        //SetBtnStatus((int)fairyType);
+    }
+
     private void EventTriggerSet()
     {
         eventTrigger = gameObject.AddComponent<EventTrigger>();

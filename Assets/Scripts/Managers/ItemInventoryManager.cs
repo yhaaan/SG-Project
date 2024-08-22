@@ -61,8 +61,17 @@ public class ItemInventoryManager : MonoBehaviour
         {
             ItemSlot itemslot = inventory.transform.GetChild(i).GetComponent<ItemSlot>();
             itemslot.SetSlot(itemData);
-            if(itemData.ItemCount != 0)
+            if (itemData.ItemCount != 0)
+            {
+                Debug.Log(i +"_"+itemslot.name +"_"+itemData.ItemName);
                 i++;
+            }
+        }
+        //오로라진주 오류로 인한 인벤토리 null 작업
+        for(; i < inventory.transform.childCount; i++)
+        {
+            ItemSlot itemslot = inventory.transform.GetChild(i).GetComponent<ItemSlot>();
+            itemslot.SetSlot(null);
         }
         
     }
@@ -73,6 +82,7 @@ public class ItemInventoryManager : MonoBehaviour
     }
     public void ClickItem(ItemSlot itemSlot)
     {
+        
         //1.빈슬롯 , 노 드래깅중
         if(itemSlot.IsEmpty() && !IsDragging())
         {
@@ -115,9 +125,10 @@ public class ItemInventoryManager : MonoBehaviour
     }
     public void OnItemDetail(ItemData itemData , ItemSlot itemSlot)
     {
+        float relativeYPosition = itemSlot.transform.position.y / Screen.height;
         itemDetail.SetActive(true);
-        itemDetail.transform.position = itemSlot.transform.position + new Vector3(0,200,0);
-        if(itemSlot.transform.position.y > 500) itemDetail.transform.position = itemSlot.transform.position + new Vector3(0,-200,0);
+        itemDetail.transform.position = itemSlot.transform.position + new Vector3(0,Screen.height*0.2f,0);
+        if(relativeYPosition > 0.5f) itemDetail.transform.position = itemSlot.transform.position + new Vector3(0,-Screen.height*0.2f,0);
         /*
         if(itemSlot.transform.position.x > 1000) itemDetail.transform.position = itemSlot.transform.position + new Vector3(-300,100,0);
         else itemDetail.transform.position = itemSlot.transform.position + new Vector3(300,100,0);

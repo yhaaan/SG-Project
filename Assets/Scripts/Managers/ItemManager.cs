@@ -25,6 +25,49 @@ public class ItemManager : MonoBehaviour
         
     }
 
+    public void ResetItemCount()
+    {
+        foreach (ItemData data in itemDatas)
+        {
+            data.ItemCount = 0;
+            data.currentPieceCount = 0;
+        }
+    }
+
+    public void SetRequireCount()
+    {
+        if (GameManager.instance.SpeedMode)
+        {
+            foreach (ItemData data in itemDatas)
+            {
+                data.requiredPieceCount = 3;
+            }
+            return;
+        }
+        foreach (ItemData data in itemDatas)
+        {
+            switch (data.ItemGrade)
+            {
+                case ItemGrades.노말:
+                    data.requiredPieceCount = 50;
+                    break;
+                case ItemGrades.레어:
+                    data.requiredPieceCount = 30;
+                    break;
+                case ItemGrades.에픽:
+                    data.requiredPieceCount = 20;
+                    break;
+                case ItemGrades.유니크:
+                    data.requiredPieceCount = 10;
+                    break;
+                case ItemGrades.레전더리:
+                    data.requiredPieceCount = 5;
+                    break;
+            }
+            
+        }
+    }
+    
 
     private void InitItemDic()
     {
@@ -50,7 +93,25 @@ public class ItemManager : MonoBehaviour
         //TestPrint();
     }
 
+    public int TotalCurrentPieceCount()
+    {
+        int count = 0;
+        foreach (ItemData item in itemDatas)
+        {
+            count += item.currentPieceCount;
+        }
+        return count;
+    }
 
+    public int TotalRequiredPieceCount()
+    {
+        int count = 0;
+        foreach (ItemData item in itemDatas)
+        {
+            count += item.requiredPieceCount;
+        }
+        return count;
+    }
     private void TestPrint()
     {
         int i = 0;

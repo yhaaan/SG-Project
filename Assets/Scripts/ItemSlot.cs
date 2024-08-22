@@ -26,7 +26,7 @@ public class ItemSlot : MonoBehaviour
     public void SetSlot(ItemData item)
     {
         this.item = item;
-        if(item.ItemCount == 0)
+        if(item == null || item.ItemCount == 0)
         {
             RemoveItem();
             return;

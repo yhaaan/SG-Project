@@ -18,10 +18,10 @@ MonoBehaviour:
   ItemDescription: "\uC624\uB77C\uC5D0 \uC2F8\uC5EC\uC788\uB294 \uC2E0\uC131\uD55C
     \uC0DD\uBA85\uCCB4\uC778 \uB4EF\uD558\uB2E4\n\uB0A0\uC528\uB97C \uBC14\uAFB8\uB294
     \uD798\uC744 \uAC00\uC84C\uB2E4\uACE0 \uD55C\uB2E4"
-  ItemPrice: 100
+  ItemPrice: 9800
   ItemCount: 0
   ItemGrade: 2
   FairyType: 2
   itemSlot: {fileID: 0}
-  requiredPieceCount: 5
+  requiredPieceCount: 3
   currentPieceCount: 0

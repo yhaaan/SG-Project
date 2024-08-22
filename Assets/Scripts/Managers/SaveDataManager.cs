@@ -11,25 +11,37 @@ public class SaveDataManager : MonoBehaviour
     {
         instance = this;
         npcList = GameObject.Find("NPC");
+        
     }
-    
-    
 
-    public void OnApplicationQuit()
+    public void Start()
     {
-        if(GameManager.instance.StopSave) return;
-        SaveData();
+        Invoke("SaveDataAuto",180);
     }
+
+    private void LateUpdate()
+    {
+    }
+
+    
 
     public void DeleteData()
     {
         PlayerPrefs.DeleteAll();
+        ItemManager.instance.ResetItemCount();
         Debug.Log("삭제 완료");
+    }
+
+    public void SaveDataAuto()
+    {
+        SaveData();
+        Invoke("SaveDataAuto",180);
     }
     public void SaveData()
     {
         PlayerPrefs.SetInt("SaveData",1); //세이브 데이터의 존재 유무의 데이터 
         PlayerPrefs.SetInt("Gold", GameManager.instance.gold);
+        PlayerPrefs.SetInt("SpeedMode", GameManager.instance.SpeedMode ? 1 : 0);
         SaveItemData();
         SaveFairyData();
         SaveQuitTime();
@@ -37,16 +49,24 @@ public class SaveDataManager : MonoBehaviour
         SaveNpcData();
         PlayerPrefs.Save();
         Debug.Log("저장 완료");
+        
     }
     
     public void LoadData()
     {
         if (PlayerPrefs.GetInt("SaveData", 0) == 0)
         {
+            ItemManager.instance.ResetItemCount();
+            FairyManager.instance.fairyDatas[0].Locked = true;
+            FairyManager.instance.fairyDatas[1].Locked = true;
+            FairyManager.instance.fairyDatas[2].Locked = true;
+            UIManager.instance.SpeedModeUI.SetActive(true);
+            GameManager.instance.StopPlayer = true;
             Debug.Log("저장된 데이터가 없습니다.");
             return;
         }
         GameManager.instance.gold = PlayerPrefs.GetInt("Gold", 0);
+        GameManager.instance.SpeedMode = PlayerPrefs.GetInt("SpeedMode", 0) == 1;
         LoadItemData();
         LoadFairyData();
         LoadQuitTime();
@@ -118,7 +138,7 @@ public class SaveDataManager : MonoBehaviour
     #endregion
 
     #region LoadData
-    public void LoadQuitTime()
+    public void LoadQuitTime()// 종료한 시간 로드
     {
         string quitTimeString = PlayerPrefs.GetString("QuitTime", "");
         DateTime quitTime = DateTime.Parse(quitTimeString);
@@ -129,7 +149,7 @@ public class SaveDataManager : MonoBehaviour
         Debug.Log("저장된 시간 : " + savedTime);
         
     }
-    public void LoadFarmingTime()
+    public void LoadFarmingTime() //파밍 시간과 세이브타임프로세싱
     {
         foreach (FairyFarming fairy in FairyManager.instance.fairyFarmings)
         {
@@ -138,7 +158,7 @@ public class SaveDataManager : MonoBehaviour
             fairy.SaveTimeProcessing(); // 일 단 여기다 둬 .....
         }
     }
-    public void LoadItemData()
+    public void LoadItemData() //아이템 개수 , 큐브조각 개수 불러오기
     {
         foreach (var item in ItemManager.instance.itemDatas)
         {
@@ -146,12 +166,13 @@ public class SaveDataManager : MonoBehaviour
             item.currentPieceCount = PlayerPrefs.GetInt("cube_"+item.ItemID+"_currentPieceCount", 0); //큐브 조각 개수 불러오기
         }
     }
-    public void LoadFairyData()
+    public void LoadFairyData() //축복 능력치와 해금 여부 , 페어리 파밍 인벤 아이템 불러오기
     {
         foreach (FairyData fairy in BlessingManager.instance.fairyData)
         {
             fairy.Locked = PlayerPrefs.GetInt(fairy.FairyType+"_Locked", 1) == 1;
             if(fairy.Locked) continue;
+            FairyManager.instance.FairyBtnUnlock((int)fairy.FairyType);
             fairy.STR = PlayerPrefs.GetInt(fairy.FairyType+"_STR", 0);
             fairy.DEX = PlayerPrefs.GetInt(fairy.FairyType+"_DEX", 0);
             fairy.INT = PlayerPrefs.GetInt(fairy.FairyType+"_INT", 0);
@@ -170,9 +191,8 @@ public class SaveDataManager : MonoBehaviour
         {
             npc.SetIndex(PlayerPrefs.GetInt(npc.NPC_name+"_Index", 0));
         }
-    }
+    } //NPC Index 로드
 
     #endregion
-    //npc 인덱스도 저장해야함
     
 }

@@ -11,7 +11,7 @@ public class FairyFarming : MonoBehaviour
     public FairyData fairyData;
     public bool isFarming;
     [SerializeField]
-    private float farmingTime; //파밍에 걸리는 시간
+    public float farmingTime; //파밍에 걸리는 시간
     public float remainingTime; //파밍까지 남은시간
     public float savedTime; //저장된 시간
     private List<float> probabilityINT;
@@ -87,6 +87,7 @@ public class FairyFarming : MonoBehaviour
     }
     public void GetItem()
     {
+        if(fairyData.slotCount >= FairyStatusSetting.instance.STR(fairyData.STR)) return;
         SetProbabilityINT();
         SetProbabilityLUK();
         ItemGrades grade;
@@ -142,7 +143,11 @@ public class FairyFarming : MonoBehaviour
         {
             if (randomPoint <= probabilityLUK[i])
             {
-                return i+1;
+                if(i==0) return 1; // 1개 
+                if (i == 1) return Random.Range(3, 5); // 3~4개
+                if (i == 2) return Random.Range(6, 8); // 6~7개
+                if (i == 3) return Random.Range(9, 11);//9~10개 
+                if (i == 4) return 15;//15개
             }
             else
             {

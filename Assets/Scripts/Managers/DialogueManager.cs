@@ -58,7 +58,7 @@ public class DialogueManager : MonoBehaviour
     }
     public void StartTalk(npc npc)
     {
-        
+        AudioManager.instance.PlaySfx(AudioManager.Sfx.Talk);
         if (isTalking) //대화 중에 f 누를 시 
         {
            
@@ -76,7 +76,7 @@ public class DialogueManager : MonoBehaviour
         texts = dialogue.texts;             // 8. 대화 내용 설정
         Talking(index);               // 9. 대화 출력
     }
-    private void NextTalk()
+    public void NextTalk()
     {
         
         if(!canNextTalk) //대사 출력 안끝나면 못 넘어감
@@ -113,7 +113,7 @@ public class DialogueManager : MonoBehaviour
         //Typing
         SetIndex(dialogue.nextIndex[index]); //다음 대화 인덱스 설정
         if(dialogue.events.Length > idx)
-            dialogue.events[idx].Invoke(); //이벤트 발생
+            dialogue.events[idx]?.Invoke(); //이벤트 발생
     }
     public void DisplayKeyboardUI(GameObject npc, bool isDisplay)
     {
@@ -136,28 +136,31 @@ public class DialogueManager : MonoBehaviour
     }
     public void YesBtnEvent(int num)
     {
+        yesButton.onClick.RemoveAllListeners();
         yesButton.onClick.AddListener(() =>
         {
+            Debug.Log("YesBtnEvent");
+            yesButton.gameObject.SetActive(false);
+            noButton.gameObject.SetActive(false);
             SetIndex(num);
             canNextTalk = true;
             lockNextTalk = false;
             NextTalk();
-            yesButton.gameObject.SetActive(false);
-            noButton.gameObject.SetActive(false);
-            yesButton.onClick.RemoveAllListeners();
+            
         });
     }
     public void NoBtnEvent(int num)
     {
+        noButton.onClick.RemoveAllListeners();
         noButton.onClick.AddListener(() =>
         {
+            Debug.Log("nsBtnEvent");
+            yesButton.gameObject.SetActive(false);
+            noButton.gameObject.SetActive(false);
             SetIndex(num);
             canNextTalk = true;
             lockNextTalk = false;
             NextTalk();
-            yesButton.gameObject.SetActive(false);
-            noButton.gameObject.SetActive(false);
-            noButton.onClick.RemoveAllListeners();
         });
     }
     
@@ -166,4 +169,5 @@ public class DialogueManager : MonoBehaviour
     {
         index = num;
     }
+    
 }

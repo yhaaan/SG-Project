@@ -17,10 +17,10 @@ MonoBehaviour:
   ItemName: "\uC9C0\uB801\uC774"
   ItemDescription: "\uCD95\uCD95\uD55C \uB545\uC18D\uC5D0\uC11C \uC11C\uC2DD\uD558\uBA70
     \uC720\uC5F0\uD558\uAC8C \uC6C0\uC9C1\uC774\uB294 \uC791\uC740 \uBB34\uCC99\uCD94\uB3D9\uBB3C\uC774\uB2E4"
-  ItemPrice: 100
-  ItemCount: 4
+  ItemPrice: 1500
+  ItemCount: 0
   ItemGrade: 0
   FairyType: 2
   itemSlot: {fileID: 0}
-  requiredPieceCount: 5
+  requiredPieceCount: 3
   currentPieceCount: 0
